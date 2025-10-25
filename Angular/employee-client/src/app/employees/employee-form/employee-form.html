@@ -1,0 +1,39 @@
+<h2>{{ isEdit ? 'Edit Employee' : 'Add Employee' }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+<div>
+<label>Name</label>
+<input formControlName="name" />
+<div *ngIf="form.controls['name'].touched && form.controls['name'].invalid">
+    <small *ngIf="form.controls['name'].errors?.['required']">Name is required</small>
+</div>
+</div>
+
+<div>
+<label>Position</label>
+<input formControlName="position" />
+<div *ngIf="form.controls['position'].touched && form.controls['position'].invalid">
+    <small *ngIf="form.controls['position'].errors?.['required']">Position is required</small>
+</div>
+</div>
+
+<div>
+<label>Department</label>
+<input formControlName="department" />
+</div>
+
+<div>
+<label>Salary</label>
+<input type="number" formControlName="salary" />
+<div *ngIf="form.controls['salary'].touched && form.controls['salary'].invalid">
+    <small *ngIf="form.controls['salary'].errors?.['required']">Salary is required</small>
+    <small *ngIf="form.controls['salary'].errors?.['min']">Salary must be >= 0</small>
+</div>
+</div>
+
+<div *ngIf="error" class="error">{{ error }}</div>
+
+<button type="submit" [disabled]="loading">{{ isEdit ? 'Update' : 'Save' }}</button>
+<button type="button" (click)="cancel()">Cancel</button>
+</form>
+
